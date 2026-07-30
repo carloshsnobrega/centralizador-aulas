@@ -1,0 +1,325 @@
+/* =========================================================
+   Central de Aulas — estilos
+   Tudo configurável pelas variáveis abaixo (cores, raios…).
+   ========================================================= */
+
+:root {
+  /* Cores */
+  --fundo: #f1f1f1;          /* fundo da página */
+  --superficie: #ffffff;     /* fundo dos cards */
+  --tinta: #1b2230;          /* texto principal */
+  --tinta-suave: #5c6678;    /* texto secundário */
+  --tinta-fraca: #8a93a6;    /* legendas, caminhos */
+  --acento: #5b5bd6;         /* cor de destaque (roxo) */
+  --acento-claro: #ecebfb;   /* fundo do destaque */
+  --borda: #e6e8ef;          /* linhas e contornos */
+
+  /* Forma */
+  --raio: 14px;
+  --raio-pequeno: 999px;
+  --sombra: 0 1px 2px rgba(27, 34, 48, 0.04),
+            0 4px 16px rgba(27, 34, 48, 0.06);
+  --sombra-hover: 0 6px 24px rgba(91, 91, 214, 0.16);
+
+  /* Tipografia */
+  --fonte-titulo: "Space Grotesk", system-ui, sans-serif;
+  --fonte-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-mono: "JetBrains Mono", ui-monospace, "Courier New", monospace;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fonte-texto);
+  color: var(--tinta);
+  background-color: var(--fundo);
+  line-height: 1.5;
+  /* leve textura de grade, como papel quadriculado de caderno */
+  /* background-image:
+    linear-gradient(var(--borda) 1px, transparent 1px),
+    linear-gradient(90deg, var(--borda) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px; */
+}
+
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Cabeçalho ---------- */
+.topo {
+  padding: 56px 0 32px;
+}
+
+.eyebrow {
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--acento);
+  margin-bottom: 10px;
+}
+
+.titulo-principal {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.subtitulo {
+  color: var(--tinta-suave);
+  font-size: 1.05rem;
+  margin-top: 10px;
+  max-width: 48ch;
+}
+
+/* ---------- Busca ---------- */
+.busca {
+  position: relative;
+  margin-top: 28px;
+  max-width: 540px;
+}
+
+.busca-icone {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: var(--tinta-fraca);
+  pointer-events: none;
+}
+
+#campo-busca {
+  width: 100%;
+  padding: 14px 18px 14px 44px;
+  font-size: 1rem;
+  font-family: var(--fonte-texto);
+  color: var(--tinta);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#campo-busca::placeholder { color: var(--tinta-fraca); }
+
+#campo-busca:focus {
+  outline: none;
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px var(--acento-claro);
+}
+
+/* ---------- Conteúdo ---------- */
+.conteudo { padding-bottom: 64px; }
+
+/* ---------- Filtros ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.chip {
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+  padding: 7px 14px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--superficie);
+  color: var(--tinta-suave);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--acento);
+  color: var(--acento);
+}
+
+.chip.ativo {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fff;
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+/* ---------- Contador ---------- */
+.contador {
+  font-family: var(--fonte-mono);
+  font-size: 0.82rem;
+  color: var(--tinta-fraca);
+  margin-bottom: 18px;
+}
+
+/* ---------- Grade de cards ---------- */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 22px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--sombra);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+
+/* barra de acento que aparece no hover */
+.card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--acento);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.18s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-hover);
+  border-color: var(--acento);
+}
+
+.card:hover::before { transform: scaleY(1); }
+
+.card:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.card-categoria {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--acento);
+  background: var(--acento-claro);
+  padding: 4px 10px;
+  border-radius: var(--raio-pequeno);
+  margin-bottom: 14px;
+}
+
+.card-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+
+.card-descricao {
+  color: var(--tinta-suave);
+  font-size: 0.94rem;
+  flex-grow: 1;
+}
+
+.card-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--borda);
+}
+
+.card-caminho {
+  font-family: var(--fonte-mono);
+  font-size: 0.74rem;
+  color: var(--tinta-fraca);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-data {
+  font-family: var(--fonte-mono);
+  font-size: 0.74rem;
+  color: var(--tinta-fraca);
+  flex-shrink: 0;
+}
+
+/* ---------- Estado vazio ---------- */
+.vazio {
+  text-align: center;
+  padding: 64px 20px;
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+.vazio-titulo {
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.vazio-texto { color: var(--tinta-suave); }
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  border-top: 1px solid var(--borda);
+  padding: 24px 0;
+  background: var(--superficie);
+}
+
+.rodape p {
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+}
+
+.rodape code,
+.vazio code {
+  font-family: var(--fonte-mono);
+  font-size: 0.85em;
+  background: var(--acento-claro);
+  color: var(--acento);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* ---------- Animação de entrada dos cards ---------- */
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card { animation: surgir 0.3s ease both; }
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

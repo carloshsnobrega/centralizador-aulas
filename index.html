@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Aulas</title>
+
+  <!-- Fontes (carregam da internet; offline cai no fallback do sistema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <p class="eyebrow">// minhas aulas</p>
+      <h1 class="titulo-principal">Central de Aulas</h1>
+      <p class="subtitulo">
+        Tudo o que você estudou, num lugar só. Busque, filtre e abra a aula.
+      </p>
+
+      <!-- Busca -->
+      <div class="busca">
+        <span class="busca-icone" aria-hidden="true">⌕</span>
+        <input
+          type="text"
+          id="campo-busca"
+          placeholder="Buscar por título, descrição ou categoria…"
+          autocomplete="off"
+          aria-label="Buscar aulas"
+        />
+      </div>
+    </div>
+  </header>
+
+  <main class="container conteudo">
+    <!-- Filtros de categoria (gerados via JS) -->
+    <nav class="filtros" id="filtros" aria-label="Filtrar por categoria"></nav>
+
+    <!-- Contador de resultados -->
+    <p class="contador" id="contador"></p>
+
+    <!-- Grade de cards (gerada via JS) -->
+    <section class="grade" id="grade"></section>
+
+    <!-- Estado vazio (mostrado via JS quando não há resultados) -->
+    <div class="vazio" id="vazio" hidden>
+      <p class="vazio-titulo">Nada por aqui ainda.</p>
+      <p class="vazio-texto">
+        Nenhuma aula corresponde à sua busca. Tente outro termo ou limpe os filtros.
+      </p>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>
+        Para adicionar uma aula nova, edite o arquivo
+        <code>aulas.js</code>. Veja o <code>LEIA-ME.md</code>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Dados primeiro, depois a lógica -->
+  <script src="aulas.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
