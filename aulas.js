@@ -43,7 +43,7 @@ const AULAS = [
     data: "2026-05-26",
   },
   {
-    titulo: "Aula 05 — Paradigmas de Desenvolvimento de Software I",
+    titulo: "Aula 05 — Paradigmas de Desenvolvimento de Software I e II",
     descricao: "Paradigmas de Desenvolvimento de Software I e II.",
     arquivo: "aulas/paradigmas-desenvolvimento-software.html",
     categoria: "Engenharia de Software",
